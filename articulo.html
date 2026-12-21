@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guía práctica para proteger entradas y salidas de microcontroladores: resistencias en serie, diodos de sujeción, divisores de tensión, optoacopladores y diodo de rueda libre.">
+  <meta name="theme-color" content="#070c14">
+  <title>Cómo dejé de quemar microcontroladores: protección de entradas en la práctica — Señal/Ruido</title>
+  <link rel="canonical" href="https://tudominio.dev/articulo.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tudominio.dev/articulo.html">
+  <meta property="og:title" content="Cómo dejé de quemar microcontroladores: protección de entradas en la práctica">
+  <meta property="og:description" content="Guía práctica para proteger entradas y salidas de microcontroladores: resistencias en serie, diodos de sujeción, divisores de tensión, optoacopladores y diodo de rueda libre.">
+  <meta property="og:image" content="https://tudominio.dev/og-image.png">
+  <meta property="og:article:published_time" content="2026-12-18T00:00:00+00:00">
+  <meta property="og:article:modified_time" content="2026-12-18T00:00:00+00:00">
+  <meta property="og:article:author" content="Mateo Rivas">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@mateorivas">
+  <meta name="twitter:creator" content="@mateorivas">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2334e6c0'/%3E%3Cpath d='M8 34h10l6-18 10 34 8-24 4 8h10' fill='none' stroke='%2306131c' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Datos estructurados -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Cómo dejé de quemar microcontroladores: protección de entradas en la práctica",
+    "author": {
+      "@type": "Person",
+      "name": "Mateo Rivas"
+    },
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Señal/Ruido"
+    },
+    "description": "Guía práctica para proteger entradas y salidas de microcontroladores.",
+    "image": "https://tudominio.dev/og-image.png"
+  }
+  </script>
+
+  <script>
+    (function () {
+      var theme = "dark";
+      try {
+        var saved = localStorage.getItem("sr-theme");
+        if (saved === "light" || saved === "dark") {
+          theme = saved;
+        } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+          theme = "light";
+        }
+      } catch (e) { /* sin acceso a localStorage */ }
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- Barra de progreso de lectura -->
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- ===================== CABECERA ===================== -->
+  <header class="site-header scrolled" id="siteHeader">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="Señal Ruido, ir al inicio">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l2.5-7 5 13 3-9 1.8 3H22"/></svg>
+        </span>
+        <span class="brand-text">señal<b>/</b>ruido</span>
+      </a>
+
+      <nav class="nav" id="primaryNav" aria-label="Navegación principal">
+        <a href="index.html#inicio">Inicio</a>
+        <a href="index.html#sobre-mi">Sobre mí</a>
+        <a href="index.html#blog" class="active">Blog</a>
+        <a href="index.html#proyectos">Proyectos</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/>
+          </svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primaryNav">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <article class="article">
+      <!-- ===================== PORTADA DEL ARTÍCULO ===================== -->
+      <header class="article-hero">
+        <div class="narrow">
+          <nav class="breadcrumb" aria-label="Ruta de navegación">
+            <a href="index.html">Inicio</a>
+            <span aria-hidden="true">/</span>
+            <a href="index.html#blog">Blog</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Microcontroladores</span>
+          </nav>
+
+          <span class="badge badge-mcu">Microcontroladores</span>
+          <h1>Cómo dejé de quemar microcontroladores: protección de entradas en la práctica</h1>
+          <p class="article-lede">
+            Todo empezó con un ATmega328P que dejó de responder después de conectarle un sensor inductivo
+            de 24 V. Esta es la lista de reglas que aprendí a la mala y que hoy aplico antes de energizar
+            cualquier placa.
+          </p>
+
+          <div class="article-meta">
+            <div class="author">
+              <span class="avatar" aria-hidden="true">MR</span>
+              <div>
+                <strong>Mateo Rivas</strong>
+                <span><time datetime="2026-12-18">18 de diciembre de 2026</time> · 8 min de lectura</span>
+                <span aria-hidden="true">·</span>
+                <span id="lastUpdated">Última actualización: 18 dic 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cover cover-mcu article-banner" aria-hidden="true">
+            <span class="cover-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".6"/><path d="M9 3v4M12 3v4M15 3v4M9 17v4M12 17v4M15 17v4M3 9h4M3 12h4M3 15h4M17 9h4M17 12h4M17 15h4"/></svg>
+            </span>
+            <span class="banner-label">CH1 · Protección de entradas · 3V3</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===================== CUERPO + ÍNDICE ===================== -->
+      <div class="container article-layout">
+        <div class="article-body">
+          <p>
+            La primera vez que quemé un microcontrolador no fue culpa del código. Fue un sensor inductivo
+            de 24 V conectado directamente a un pin de un ATmega328P que, según yo, «aguantaba». El pin
+            aguantó unos cuatro segundos; el microcontrolador, bastante menos. Desde entonces aprendí que
+            proteger una entrada es mucho más barato que reponer el chip, y que casi todos los errores se
+            repiten: sobretensión, corriente de más y transitorios de cargas inductivas.
+          </p>
+
+          <h2 id="por-que-se-queman">Por qué se queman los microcontroladores</h2>
+          <p>
+            Un microcontrolador es un dispositivo de <strong>3.3 V</strong> (o 5 V en los más clásicos) con
+            límites muy estrictos. El datasheet suele indicar algo como <code>VDD + 0.3 V</code> como máximo
+            absoluto en un pin, y unos pocos miliamperios recomendados por salida. «Máximo absoluto» no
+            significa que puedas vivir ahí: es el punto a partir del cual el fabricante no garantiza nada.
+          </p>
+          <p>Estas son las causas que más he visto en el laboratorio y en mis propias placas:</p>
+          <ul>
+            <li><strong>Sobretensión en un pin:</strong> 5 V, 12 V o 24 V llegando a una entrada de 3.3 V.</li>
+            <li><strong>Corriente excesiva:</strong> un LED sin resistencia o un motor alimentado desde el propio pin.</li>
+            <li><strong>Transitorios inductivos:</strong> relés, bobinas y motores generan picos de tensión al apagarse.</li>
+            <li><strong>Descargas electrostáticas y ruido:</strong> cables largos que actúan como antenas.</li>
+            <li><strong>Alimentación incorrecta:</strong> polaridad invertida o una fuente de 5 V en una placa de 3.3 V.</li>
+            <li><strong>Pines flotantes:</strong> entradas sin un nivel definido que oscilan, disparan falsas lecturas y consumen de más.</li>
+          </ul>
+
+          <div class="callout callout-warn">
+            <span class="callout-icon" aria-hidden="true">!</span>
+            <p>
+              <span class="callout-title">Cuidado con «es tolerante a 5 V»</span>
+              En el ESP32 solo algunos pines son tolerantes a 5 V y con condiciones; en la mayoría de STM32
+              las entradas son estrictamente de 3.3 V. Antes de conectar algo externo, busca en el datasheet
+              la tensión máxima por pin y por riel de alimentación. Si dudas, asume que no es tolerante.
+            </p>
+          </div>
+
+          <h2 id="regla-de-oro">La regla de oro: habla en corriente, no en voltaje</h2>
+          <p>
+            Casi todas las protecciones de entrada se reducen a una idea: <strong>limitar la corriente</strong>
+            que puede entrar o salir del pin. Si la corriente está acotada a un valor pequeño, los diodos
+            internos de protección aguantan el resto. La forma más simple es una resistencia en serie:
+          </p>
+          <p><code>R = (V<sub>fuente</sub> − V<sub>pin</sub>) / I<sub>deseada</sub></code></p>
+          <p>
+            Por ejemplo, para una señal de 12 V que quiero leer con un pin de 3.3 V limitando la corriente a
+            0.5 mA: <code>R = (12 − 3.3) / 0.0005 ≈ 17.4 kΩ</code>. Uso el valor comercial más cercano por
+            arriba, <strong>18 kΩ</strong>, y listo. La resistencia también limita la corriente si el pin se
+            configura por error como salida.
+          </p>
+          <p>
+            Cuando la tensión es muy superior a la lógica, la resistencia sola no basta: conviene un divisor
+            de tensión y, si el cable es largo o el entorno es ruidoso, un diodo de sujeción o un TVS. Esta
+            es mi tabla mental de bolsillo:
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Método</th>
+                  <th>Qué protege</th>
+                  <th>Cuándo usarlo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Resistencia en serie</strong> (1 kΩ–10 kΩ)</td>
+                  <td>Limita la corriente hacia los diodos internos del pin</td>
+                  <td>Entradas digitales con fuentes cercanas al nivel lógico</td>
+                </tr>
+                <tr>
+                  <td><strong>Diodos de sujeción</strong> (p. ej. BAT54S a VCC y GND)</td>
+                  <td>Recortan sobretensiones y tensiones negativas</td>
+                  <td>Señales externas, cables largos, entornos ruidosos</td>
+                </tr>
+                <tr>
+                  <td><strong>Divisor resistivo</strong></td>
+                  <td>Reduce el nivel de tensión antes de llegar al pin</td>
+                  <td>Sensores o botones de 5 V, 12 V o 24 V</td>
+                </tr>
+                <tr>
+                  <td><strong>Level shifter o buffer</strong></td>
+                  <td>Adapta niveles y aísla el pin</td>
+                  <td>I²C, SPI y buses entre 3.3 V y 5 V</td>
+                </tr>
+                <tr>
+                  <td><strong>Optoacoplador</strong></td>
+                  <td>Aislamiento galvánico completo</td>
+                  <td>Señales industriales de 24 V, motores, ambiente eléctrico</td>
+                </tr>
+                <tr>
+                  <td><strong>TVS o varistor</strong></td>
+                  <td>Transitorios rápidos y ESD</td>
+                  <td>Conectores expuestos y líneas que salen de la placa</td>
+                </tr>
+                <tr>
+                  <td><strong>Relé, MOSFET o driver</strong></td>
+                  <td>Separan la carga de potencia de la lógica</td>
+                  <td>Motores, bobinas, lámparas y cualquier carga de más de unos mA</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="caso-boton-24v">Caso real: leer un botón de 24 V sin freír nada</h2>
+          <p>
+            En el taller de la facultad la mayoría de los pulsadores y sensores trabajan a 24 V. Para leer
+            uno con un ESP32 armé un divisor con <strong>27 kΩ</strong> en la rama superior y
+            <strong>3.3 kΩ</strong> en la inferior:
+          </p>
+          <p><code>V<sub>pin</sub> = 24 V × 3.3 kΩ / (27 kΩ + 3.3 kΩ) ≈ 2.61 V</code></p>
+          <p>
+            Con botón pulsado el pin recibe unos 2.6 V, un nivel alto cómodo para 3.3 V, y la corriente que
+            circula es de apenas 0.8 mA. Con el botón suelto, la resistencia de 3.3 kΩ actúa como
+            <strong>pull-down</strong> y deja la entrada en un nivel bajo definido, sin necesidad de activar
+            la resistencia interna. Añadí un capacitor de 100 nF en paralelo con la resistencia inferior
+            para filtrar el ruido del cable y resolví el rebote en el firmware:
+          </p>
+
+          <div class="code-block">
+            <div class="code-head">
+              <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>C++ · Arduino / ESP32</span>
+              <button class="copy-code" type="button" aria-label="Copiar código">Copiar</button>
+            </div>
+            <pre><code><span class="tok-com">// Botón industrial de 24 V → divisor 27k / 3.3k → GPIO 4 (ESP32)</span>
+<span class="tok-com">// Pulsado: el pin recibe ~2.6 V (HIGH). Suelto: 0 V gracias al pull-down.</span>
+<span class="tok-kw">constexpr</span> <span class="tok-ty">int</span> PIN_BOTON = <span class="tok-num">4</span>;
+<span class="tok-kw">constexpr</span> <span class="tok-ty">unsigned long</span> DEBOUNCE_MS = <span class="tok-num">35</span>;
+
+<span class="tok-ty">bool</span> <span class="tok-fn">leerBoton</span>() {
+  <span class="tok-kw">static</span> <span class="tok-ty">bool</span> estable = <span class="tok-ty">false</span>;
+  <span class="tok-kw">static</span> <span class="tok-ty">bool</span> ultimaLectura = <span class="tok-ty">false</span>;
+  <span class="tok-kw">static</span> <span class="tok-ty">unsigned long</span> tCambio = <span class="tok-num">0</span>;
+
+  <span class="tok-ty">bool</span> lectura = <span class="tok-fn">digitalRead</span>(PIN_BOTON) == <span class="tok-ty">HIGH</span>;
+  <span class="tok-kw">if</span> (lectura != ultimaLectura) {
+    tCambio = <span class="tok-fn">millis</span>();
+    ultimaLectura = lectura;
+  }
+  <span class="tok-kw">if</span> (<span class="tok-fn">millis</span>() - tCambio &gt;= DEBOUNCE_MS) {
+    estable = lectura;
+  }
+  <span class="tok-kw">return</span> estable;
+}</code></pre>
+          </div>
+
+          <div class="callout callout-warn">
+            <span class="callout-icon" aria-hidden="true">!</span>
+            <p>
+              <span class="callout-title">La vez que olvidé el pull-down</span>
+              Sin la resistencia inferior, el pin quedaba flotante y leía «pulsado» cada vez que alguien
+              tocaba el cable. No era magia ni un sensor poseído: era una entrada CMOS captando ruido.
+              Si una entrada no tiene un camino definido a VCC o GND, tarde o temprano te va a mentir.
+            </p>
+          </div>
+
+          <h2 id="salidas-peligrosas">Salidas: relés, motores y la rueda de descarga</h2>
+          <p>
+            El otro gran clásico es quemar el pin por el lado de la salida. Un GPIO entrega cómodamente
+            unos pocos miliamperios; un relé o un motor piden cientos o amperios de arranque. Nunca
+            conectes una bobina directamente al pin. En su lugar:
+          </p>
+          <ul>
+            <li><strong>Transistor o MOSFET:</strong> el pin solo maneja la compuerta o la base; la corriente grande pasa por el transistor.</li>
+            <li><strong>Diodo de rueda libre:</strong> un 1N4007 en paralelo con la bobina del relé, cátodo al positivo, para que el pico inductivo al apagarse circule por el diodo y no por el transistor.</li>
+            <li><strong>Driver dedicado:</strong> un ULN2003 para varios relés, o un módulo con optoacoplador cuando quieras aislamiento.</li>
+            <li><strong>Alimentación separada:</strong> la etapa de potencia va con su propia fuente y masa común con la lógica (salvo que busques aislamiento a propósito).</li>
+          </ul>
+          <p>
+            En motores de continua el diodo solo no alcanza: añade un capacitor de 100 nF entre las escobillas
+            y un TVS o snubber RC en los terminales. Y si el motor arranca con la misma fuente que alimenta el
+            microcontrolador, prepárate para reinicios misteriosos: es más fácil separar las fuentes que
+            pelearse con el rizado.
+          </p>
+
+          <div class="callout callout-tip">
+            <span class="callout-icon" aria-hidden="true">i</span>
+            <p>
+              <span class="callout-title">Siempre: desacoplo y masa común</span>
+              Un capacitor de 100 nF junto a cada pin de alimentación del integrado, más un electrolítico de
+              10 µF a 100 µF en la entrada de la placa, resuelven más problemas de los que parecen. Y revisa
+              que todas las masas estén unidas antes de encender la fuente.
+            </p>
+          </div>
+
+          <h2 id="checklist">Checklist antes de energizar</h2>
+          <p>Este es el orden que sigo desde aquel ATmega328P. No es infalible, pero me ha ahorrado varias placas:</p>
+          <ol>
+            <li>Revisé en el datasheet la tensión máxima por pin y por alimentación del microcontrolador.</li>
+            <li>Toda entrada tiene un camino definido a nivel alto o bajo (pull-up, pull-down o una salida activa que la maneje).</li>
+            <li>Ninguna señal supera <code>VDD + 0.3 V</code> ni baja de <code>−0.3 V</code>, o su corriente está limitada con una resistencia en serie.</li>
+            <li>Las cargas inductivas tienen diodo de rueda libre, snubber o driver dedicado.</li>
+            <li>Hay un capacitor de desacoplo de 100 nF junto a cada pin de alimentación del integrado.</li>
+            <li>La fuente está limitada en corriente o hay un fusible en la entrada de alimentación.</li>
+            <li>Medí con el multímetro que no hay cortocircuitos entre VCC y GND antes de soldar el módulo o conectar la fuente.</li>
+            <li>La masa de la etapa de potencia y la de la lógica están unidas (salvo que el aislamiento sea intencional).</li>
+          </ol>
+          <p>
+            Si conectas algo nuevo por primera vez, hazlo con la fuente en modo de corriente limitada a un
+            valor bajo. Si algo se calienta o el consumo se dispara, apagas: el componente seguramente se
+            salvó.
+          </p>
+
+          <h2 id="conclusion">Conclusión</h2>
+          <p>
+            Proteger un microcontrolador no requiere componentes exóticos: una resistencia, un diodo, un
+            divisor y una buena dosis de desconfianza hacia las hojas de datos mal leídas. Lo importante es
+            pensar en <strong>corriente y caminos de retorno</strong> antes que en voltajes ideales, y
+            simular o medir antes de soldar.
+          </p>
+          <p>
+            La próxima vez que vayas a conectar un sensor «solo para probar», gasta dos minutos en revisar
+            esta lista. Tu bolsillo y tu paciencia lo van a agradecer. Si este artículo te salvó una placa,
+            escríbeme: siempre me alegra saber que el sufrimiento de mi ATmega328P sirvió para algo.
+          </p>
+
+          <div class="article-tags" aria-label="Etiquetas del artículo">
+            <span class="tag">microcontroladores</span>
+            <span class="tag">protección</span>
+            <span class="tag">electrónica</span>
+            <span class="tag">ESP32</span>
+            <span class="tag">buenas prácticas</span>
+          </div>
+
+          <div class="share">
+            <button class="share-btn" type="button" aria-label="Compartir en X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 1.85 4.48 4.48 0 0 1-1.85-5.65A5.88 5.88 0 0 0 13 5a5.88 5.88 0 0 1-5.88 5.88A5.88 5.88 0 0 1 4 10.81a5.88 5.88 0 0 1 1.35-1.48 10 10 0 0 0-5.3 2.24 10 10 0 0 1-2.22-5.92 10 10 0 0 0 4.62 5.73 4.47 4.47 0 0 1-2-1.07v.08a4.48 4.48 0 0 0 3.56 3.99 4.47 4.47 0 0 1-1.95.15A4.48 4.48 0 0 0 3 17.77a10 10 0 0 0 5.66-2.19 10 10 0 0 1-3.11-1.18v.08a4.48 4.48 0 0 0 4.3 3.55 9.88 9.88 0 0 1-6.11 2 10 10 0 0 1-2.18-.07 10 10 0 0 0 5.32 1.48 10 10 0 0 0 5.34-1.49 9.83 9.83 0 0 0 4.93-2.53l1.43-1.12a10 10 0 0 1-2.99 2.34 10 10 0 0 1-4.81.75A10 10 0 0 1 2 18a10 10 0 0 0 4.92-1.4l-1.25-1a4.47 4.47 0 0 0 5.35 2.67 10 10 0 0 0 6.11-2.26c1.34-1.43 2.26-3.18 2.72-5.06"/></svg>
+            </button>
+            <button class="share-btn" type="button" aria-label="Compartir en LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg>
+            </button>
+            <button class="share-btn" type="button" aria-label="Compartir en WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.58 5.42a9.46 9.46 0 0 0-6.7 2.8 12.12 12.12 0 0 0-1.58-.17c-1.79 0-3.52.49-5 1.36l-.26-.11a5 5 0 0 0-.71-.29c-2.67-1.16-5.57.63-6.21 3.26A4.88 4.88 0 0 0 2 13.54c0 .44.07.88.19 1.3a13 13 0 0 0-.14.82c0 .48.1.95.17 1.42.03.21.06.42.11.63a5 5 0 0 0-.06.31c0 .12.01.24.01.36a5 5 0 0 0 1.23 2 12.74 12.74 0 0 0 5.12 3.06 12.66 12.66 0 0 0 7.25-1.12 11 11 0 0 0 1.58-.17c1.82 0 3.61-.4 5.24-1.19a8.9 8.9 0 0 0 1.19-.88 12.8 12.8 0 0 0 3.24-2.9 12.75 12.75 0 0 0 1.67-3c0-.12.01-.25.01-.38a9 9 0 0 0 .21-1.07c0-.37-.05-.73-.12-1.09a5.7 5.7 0 0 0-.46-1.36c0-.18-.02-.36-.04-.54a9.68 9.68 0 0 0-.87-2.37 9.3 9.3 0 0 0-.48-1c-.06-.19-.13-.37-.2-.54a4.44 4.44 0 0 0-.66-1c0-.07-.02-.13-.03-.2a10 10 0 0 0-.5-1c0-.07-.02-.14-.03-.21-.16-.4-.34-.79-.53-1.16a12 12 0 0 0-.43-.9c-.08-.15-.17-.3-.26-.44-.31-.48-.63-.95-1-1.39-.07-.09-.13-.19-.2-.27a12 12 0 0 0-.39-.44 9 9 0 0 0-.47-.5 9.5 9.5 0 0 0-1.15-1 13 13 0 0 0-.6-.53 9 9 0 0 0-.58-.47 9.7 9.7 0 0 0-1-.71l-.09-.08a9 9 0 0 0-.5-.41c-.05-.05-.1-.09-.14-.14a9 9 0 0 0-.75-.54c-.07-.05-.14-.11-.21-.15a10 10 0 0 0-.65-.36c-.08-.04-.16-.07-.24-.11a11 11 0 0 0-.56-.22c-.08-.03-.16-.07-.24-.09a12 12 0 0 0-.58-.17c-.1-.03-.2-.06-.3-.08-.16-.04-.33-.08-.49-.11a12 12 0 0 0-.66-.08H6c-.27 0-.54 0-.81.01l-.27.01A12 12 0 0 0 4 13.5c0 2 .54 3.9 1.52 5.45a10.4 10.4 0 0 0-.16.83c0 .12.01.24.01.36a5 5 0 0 0 1.36 2.12c1.18 1 2.57 1.54 4 1.48 1.45-.06 2.86-.56 4-1.48a12.5 12.5 0 0 0 4-1.48c1.39-.05 2.78-.43 3.97-1.14a12.23 12.23 0 0 0 2.43-2.47 13 13 0 0 0 1.14-3.86c0-.12-.01-.24-.01-.36a5 5 0 0 0-.06-.31c-.05-.21-.08-.42-.11-.63-.06-.47-.17-.94-.17-1.42 0-.28.03-.55.14-.82a13 13 0 0 0 .19-1.3c0-.44.07-.88.19-1.3a4.88 4.88 0 0 0-.46-2.1c0-.15-.01-.3-.01-.45"/></svg>
+            </button>
+          </div>
+
+          <div class="article-cta">
+            <div>
+              <h2>¿Te sirvió este artículo?</h2>
+              <p>Hay más apuntes de laboratorio esperando en el blog.</p>
+            </div>
+            <div class="article-cta-actions">
+              <a class="btn btn-primary" href="index.html#blog">
+                Volver al blog
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <button class="btn btn-ghost" id="copyLink" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1.2 1.2"/><path d="M14 10.5a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1.2-1.2"/></svg>
+                <span data-copy-label>Copiar enlace</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra lateral -->
+        <aside class="article-aside" aria-label="Índice y autor">
+          <nav class="toc" aria-label="Índice del artículo">
+            <h2>En este artículo</h2>
+            <ol>
+              <li><a href="#por-que-se-queman">Por qué se queman</a></li>
+              <li><a href="#regla-de-oro">La regla de oro: corriente</a></li>
+              <li><a href="#caso-boton-24v">Caso real: botón de 24 V</a></li>
+              <li><a href="#salidas-peligrosas">Salidas: relés y motores</a></li>
+              <li><a href="#checklist">Checklist antes de energizar</a></li>
+              <li><a href="#conclusion">Conclusión</a></li>
+            </ol>
+          </nav>
+
+          <div class="author-card">
+            <span class="avatar" aria-hidden="true">MR</span>
+            <div>
+              <strong>Mateo Rivas</strong>
+              <small>Estudiante de Ing. Electrónica</small>
+            </div>
+            <p>Escribo sobre lo que aprendo armando placas y programando microcontroladores. Si algo me explota, probablemente termine siendo una entrada del blog.</p>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="brand" aria-label="Señal Ruido, volver al inicio">
+            <span class="brand-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l2.5-7 5 13 3-9 1.8 3H22"/></svg>
+            </span>
+            <span class="brand-text">señal<b>/</b>ruido</span>
+          </a>
+          <p>Bitácora de laboratorio de un estudiante de Ingeniería Electrónica. Señal útil, algo de ruido y mucho café.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Enlaces del pie de página">
+          <a href="index.html#sobre-mi">Sobre mí</a>
+          <a href="index.html#blog">Blog</a>
+          <a href="index.html#proyectos">Proyectos</a>
+          <a href="index.html#contacto">Contacto</a>
+        </nav>
+
+        <div class="socials">
+          <a href="#" aria-label="GitHub (enlace de ejemplo)">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn (enlace de ejemplo)">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube (enlace de ejemplo)">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.49-5.62a2.94 2.94 0 0 0-2.07-2.08C18.62 3.8 12 3.8 12 3.8s-6.62 0-8.44.5A2.94 2.94 0 0 0 1.49 6.38C1 8.2 1 12 1 12s0 3.8.49 5.62a2.94 2.94 0 0 0 2.07 2.08c1.82.5 8.44.5 8.44.5s6.62 0 8.44-.5a2.94 2.94 0 0 0 2.07-2.08C23 15.8 23 12 23 12zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Señal/Ruido · Blog de laboratorio de Mateo Rivas.</span>
+        <code>hecho con HTML, CSS y JS puro · sin frameworks</code>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
