@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Señal/Ruido: blog de laboratorio de Mateo Rivas, estudiante de Ingeniería Electrónica. Proyectos con ESP32 y STM32, diseño de PCB, electrónica analógica y más.">
+  <meta name="description" content="Bitácora de laboratorio de Jesus Abad Chipana Mamani, estudiante de 10.º semestre de Ingeniería Electrónica en la UNA Puno. Telecomunicaciones 5G, automatización PLC, sistemas embebidos, homelab y DSP.">
   <meta name="theme-color" content="#070c14">
-  <title>Señal/Ruido — Blog de un estudiante de Ingeniería Electrónica</title>
+  <title>Jesus Abad Chipana Mamani — Ingeniería Electrónica, UNA Puno</title>
   <link rel="canonical" href="https://tudominio.dev/">
 
   <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tudominio.dev/">
-  <meta property="og:title" content="Señal/Ruido — Blog de Ingeniería Electrónica">
-  <meta property="og:description" content="Apuntes de laboratorio de Mateo Rivas, estudiante de Ingeniería Electrónica. Proyectos con ESP32, STM32, KiCad y electrónica analógica.">
+  <meta property="og:title" content="Jesus Abad Chipana Mamani — Ingeniería Electrónica, UNA Puno">
+  <meta property="og:description" content="Bitácora de laboratorio de Jesus Abad Chipana Mamani, estudiante de 10.º semestre de Ingeniería Electrónica en la Universidad Nacional del Altiplano - Puno. Telecomunicaciones 5G, automatización PLC, sistemas embebidos, homelab y DSP.">
   <meta property="og:image" content="https://tudominio.dev/og-image.png">
   <meta property="og:locale" content="es_ES">
-  <meta property="og:site_name" content="Señal/Ruido">
+  <meta property="og:site_name" content="Jesus Abad Chipana Mamani">
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@mateorivas">
-  <meta name="twitter:creator" content="@mateorivas">
+  <meta name="twitter:site" content="@jesusabadcm">
+  <meta name="twitter:creator" content="@jesusabadcm">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2334e6c0'/%3E%3Cpath d='M8 34h10l6-18 10 34 8-24 4 8h10' fill='none' stroke='%2306131c' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="manifest" href="manifest.json">
@@ -31,17 +31,27 @@
 
   <link rel="stylesheet" href="css/styles.css">
 
+  <!-- KaTeX para fórmulas matemáticas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
   <!-- Datos estructurados -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "Mateo Rivas",
-    "jobTitle": "Estudiante de Ingeniería Electrónica",
+    "name": "Jesus Abad Chipana Mamani",
+    "jobTitle": "Estudiante de 10.º semestre de Ingeniería Electrónica",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Universidad Nacional del Altiplano - Puno (UNA Puno)"
+    },
     "url": "https://tudominio.dev",
+    "knowsAbout": ["Telecomunicaciones 5G", "Automatización Industrial PLC", "Sistemas Embebidos", "Procesamiento Digital de Señales", "Linux", "Homelab"],
     "sameAs": [
-      "https://github.com/mateorivas",
-      "https://linkedin.com/in/mateorivas"
+      "https://github.com/jesusabadcm",
+      "https://linkedin.com/in/jesusabadcm"
     ]
   }
   </script>
@@ -69,11 +79,11 @@
   <!-- ===================== CABECERA ===================== -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-wrap">
-      <a href="#inicio" class="brand" aria-label="Señal Ruido, ir al inicio">
+      <a href="#inicio" class="brand" aria-label="Jesus Abad Chipana Mamani, ir al inicio">
         <span class="brand-logo" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l2.5-7 5 13 3-9 1.8 3H22"/></svg>
         </span>
-        <span class="brand-text">señal<b>/</b>ruido</span>
+        <span class="brand-text">jesus<b>/</b>abad</span>
       </a>
 
       <nav class="nav" id="primaryNav" aria-label="Navegación principal">
@@ -81,6 +91,7 @@
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#blog">Blog</a>
         <a href="#proyectos">Proyectos</a>
+        <a href="#cursos">Cursos</a>
         <a href="#contacto">Contacto</a>
       </nav>
 
@@ -108,25 +119,26 @@
       <div class="container">
         <div class="hero-grid">
           <div class="hero-copy" data-reveal>
-            <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Estudiante de Ing. Electrónica · 7.º semestre</p>
-            <h1>Del protoboard a la <span class="grad">PCB</span>, contando lo que aprendo.</h1>
+            <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> 10.º semestre · Ingeniería Electrónica · UNA Puno</p>
+            <h1>Telecomunicaciones, automatización y sistemas embebidos desde el altiplano puneño.</h1>
             <p class="hero-lede">
-              Soy <strong>Mateo Rivas</strong>. Este es mi diario de laboratorio: proyectos con ESP32 y STM32,
-              diseño de PCB en KiCad, electrónica analógica y alguna que otra placa chamuscada en el camino.
+              Soy <strong>Jesus Abad Chipana Mamani</strong>. Estudiante de 10.º semestre de Ingeniería Electrónica en la
+              Universidad Nacional del Altiplano - Puno. Mi laboratorio cubre 5G y RF, automatización industrial con PLC/HMI,
+              sistemas embebidos y DSP, infraestructura Linux/homelab y redes VoIP.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#blog">
-                Leer el blog
+              <a class="btn btn-primary" href="#proyectos">
+                Ver mis proyectos
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
-              <a class="btn btn-ghost" href="#proyectos">Ver proyectos</a>
+              <a class="btn btn-ghost" href="#sobre-mi">Sobre mí</a>
             </div>
           </div>
 
           <!-- Osciloscopio animado (SVG + CSS, sin imágenes externas) -->
           <div class="hero-visual" data-reveal="right" style="--delay: 120ms">
-            <span class="float-tag float-tag-1"><i aria-hidden="true"></i> ESP32 · 3.3 V</span>
-            <span class="float-tag float-tag-2"><i aria-hidden="true"></i> f = 1 kHz</span>
+            <span class="float-tag float-tag-1"><i aria-hidden="true"></i> 5G · 2.4/5 GHz</span>
+            <span class="float-tag float-tag-2"><i aria-hidden="true"></i> PLC · HMI</span>
 
             <div class="scope" role="img" aria-label="Osciloscopio de laboratorio con dos ondas animadas: una señal verde de 3.28 voltios pico a pico y una señal naranja de 0.98 voltios">
               <div class="scope-bar" aria-hidden="true">
@@ -167,20 +179,56 @@
         <!-- Estadísticas -->
         <div class="stats" data-reveal style="--delay: 150ms">
           <div class="stat">
-            <strong><span data-count="18">18</span><em>+</em></strong>
+            <strong><span data-count="10">10</span><em>.º</em></strong>
+            <small>Semestre en curso</small>
+          </div>
+          <div class="stat">
+            <strong><span data-count="9">9</span><em>+</em></strong>
             <small>Proyectos documentados</small>
           </div>
           <div class="stat">
-            <strong><span data-count="32">32</span></strong>
-            <small>Entradas en el blog</small>
+            <strong><span data-count="4">4</span></strong>
+            <small>Áreas técnicas principales</small>
           </div>
           <div class="stat">
-            <strong><span data-count="42">42</span></strong>
-            <small>Componentes quemados (con cariño)</small>
+            <strong><span data-count="1">1</span><em>er</em></strong>
+            <small>Puesto categoría "Code" Hackathon 2026</small>
           </div>
-          <div class="stat">
-            <strong><span data-count="7">7</span><em>.º</em></strong>
-            <small>Semestre en curso</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TESIS DESTACADA ===================== -->
+    <section class="section band" id="tesis">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <span class="eyebrow">Tesis en desarrollo</span>
+          <h2>Modelamiento empírico de propagación electromagnética en bandas ISM</h2>
+          <p>
+            Optimización de la cobertura inalámbrica en el sector de ingenierías de la
+            Universidad Nacional del Altiplano - Puno, trabajando en las bandas de 2.4 GHz y 5 GHz.
+          </p>
+        </div>
+
+        <div class="thesis-card" data-reveal style="--delay: 100ms">
+          <div class="thesis-meta">
+            <span class="badge badge-5g">Telecomunicaciones</span>
+            <span class="badge badge-rf">RF · ISM</span>
+            <span>UNA Puno · Puno, Perú</span>
+          </div>
+          <h3>Propagación electromagnética 2.4 GHz / 5 GHz</h3>
+          <p>
+            Estudio empírico de pérdida de ruta, fading y cobertura inalámbrica aplicado al
+            campus de ingenierías de la UNA Puno. Medición de potencia recibida, modelado
+            con MATLAB y validación con equipos de campo.
+          </p>
+          <div class="thesis-tags">
+            <span class="tag">5G</span>
+            <span class="tag">RF</span>
+            <span class="tag">ISM 2.4 GHz</span>
+            <span class="tag">ISM 5 GHz</span>
+            <span class="tag">MATLAB</span>
+            <span class="tag">UNA Puno</span>
           </div>
         </div>
       </div>
@@ -192,31 +240,33 @@
         <div class="about-grid">
           <div class="about-copy" data-reveal>
             <div class="section-head" style="margin-bottom: 1.6rem">
-              <span class="eyebrow">01 · Sobre mí</span>
-              <h2>Mido, simulo, quemo y vuelvo a intentar</h2>
+              <span class="eyebrow">Sobre mí</span>
+              <h2>Desde el altiplano puneño, diseñando sistemas que conectan y automatizan.</h2>
             </div>
             <p>
-              Tengo 21 años y estoy en séptimo semestre de <strong>Ingeniería Electrónica</strong>.
-              Me gusta entender cómo funcionan las cosas por dentro: desarmo, mido con el osciloscopio,
-              simulo en LTspice y, si hace falta, vuelvo a empezar.
+              Tengo 23 años y curso el <strong>10.º semestre de Ingeniería Electrónica</strong> en la
+              <strong>Universidad Nacional del Altiplano - Puno (UNA Puno)</strong>. Mi enfoque está en
+              <strong>telecomunicaciones (5G, RF, redes)</strong>, <strong>automatización industrial (PLC/HMI)</strong>,
+              <strong>sistemas embebidos y DSP</strong>, e <strong>infraestructura Linux / homelab</strong>.
             </p>
             <p>
-              Este blog nació como una libreta de laboratorio para no olvidar los errores que me costaron
-              una placa. Con el tiempo se volvió una excusa para explicar temas de electrónica
-              <strong>sin humo y con el osciloscopio en la mano</strong>.
+              Cuento con experiencia en <strong>prácticas preprofesionales de ingeniería</strong>, trabajo independiente como
+              <strong>técnico electricista</strong> (instalaciones, cableado, tableros y mediciones con multímetro y pinza amperimétrica),
+              y administración de <strong>políticas de firewall y proxy en red institucional</strong>.
             </p>
             <p>
-              Cuando no estoy soldando, estoy en el laboratorio de la facultad armando algo para la feria
-              de ciencias o dando una mano en el taller con los chicos de primero.
+              Fui <strong>1.er puesto en categoría "Code"</strong> en un hackathon (2026), participé en
+              <strong>HackAru</strong> (hackathon Aymara), soy <strong>becario PRONABEC Beca 18</strong>,
+              <strong>mentor par (Talento Guía)</strong> y organizador de eventos estudiantiles en la facultad.
             </p>
 
             <div class="now-box">
               <h3>Ahora mismo</h3>
               <ul class="now-list">
-                <li><b>Cursando</b><span>Sistemas embebidos II y Procesamiento digital de señales</span></li>
-                <li><b>Leyendo</b><span>«The Art of Electronics», capítulo a capítulo</span></li>
-                <li><b>Aprendiendo</b><span>Rust para sistemas embebidos y diseño de PCBs multicapa</span></li>
-                <li><b>En el taller</b><span>Reparando equipos de medición para el laboratorio</span></li>
+                <li><b>Cursando</b><span>10.º semestre · Ingeniería Electrónica, UNA Puno</span></li>
+                <li><b>Tesis</b><span>Modelamiento empírico de propagación EM en bandas ISM 2.4/5 GHz</span></li>
+                <li><b>Desarrollando</b><span>Testbed 5G SA con Open5GS y UERANSIM en Docker</span></li>
+                <li><b>Homelab</b><span>Servidor Ubuntu con Docker Compose, CasaOS, Tailscale y Asterisk PBX</span></li>
               </ul>
             </div>
           </div>
@@ -227,33 +277,39 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.7 2.7-2.3-2.3 2.7-2.7z"/></svg>
               </span>
               <div>
-                <h3>Caja de herramientas</h3>
-                <span>lo que uso todos los días</span>
+                <h3>Áreas de enfoque</h3>
+                <span>Lo que aplico día a día</span>
               </div>
             </div>
 
             <div class="tool-group">
-              <h4>Microcontroladores</h4>
+              <h4>Telecomunicaciones & 5G</h4>
               <div class="chips">
-                <span>ESP32</span><span>STM32 (HAL)</span><span>ATmega328P</span><span>Raspberry Pi Pico</span>
+                <span>5G SA</span><span>Open5GS</span><span>UERANSIM</span><span>Wireshark</span><span>RF</span><span>ISM 2.4/5 GHz</span>
               </div>
             </div>
             <div class="tool-group">
-              <h4>Diseño y simulación</h4>
+              <h4>Automatización Industrial</h4>
               <div class="chips">
-                <span>KiCad</span><span>LTspice</span><span>MATLAB / Simulink</span><span>EasyEDA</span>
+                <span>TIA Portal V17</span><span>Siemens S7-1200</span><span>Schneider M221</span><span>Vijeo Designer</span><span>Factory I/O</span><span>PLCSIM</span>
               </div>
             </div>
             <div class="tool-group">
-              <h4>Lenguajes</h4>
+              <h4>Embebidos & DSP</h4>
               <div class="chips">
-                <span>C / C++</span><span>Python</span><span>Verilog</span><span>Bash</span><span>Git</span>
+                <span>ESP32</span><span>ATmega328P</span><span>Arduino</span><span>PlatformIO</span><span>DSP</span><span>60 Hz</span>
               </div>
             </div>
             <div class="tool-group">
-              <h4>Laboratorio</h4>
+              <h4>Homelab & Linux</h4>
               <div class="chips">
-                <span>Osciloscopio</span><span>Generador de funciones</span><span>Fuente de laboratorio</span><span>Analizador lógico</span><span>Soldadura SMD</span>
+                <span>Ubuntu</span><span>Arch Linux</span><span>Docker</span><span>CasaOS</span><span>Tailscale</span><span>WireGuard</span><span>Nginx Proxy Manager</span><span>Asterisk</span>
+              </div>
+            </div>
+            <div class="tool-group">
+              <h4>Redes & VoIP</h4>
+              <div class="chips">
+                <span>Cisco Packet Tracer</span><span>Issabel</span><span>VoIP</span><span>Firewall</span><span>Proxy</span><span>Fibra óptica</span>
               </div>
             </div>
           </aside>
@@ -265,56 +321,54 @@
     <section class="section band" id="blog">
       <div class="container">
         <div class="section-head" data-reveal>
-          <span class="eyebrow">02 · Bitácora</span>
+          <span class="eyebrow">Bitácora</span>
           <h2>Últimas entradas del blog</h2>
           <p>
-            Apuntes de laboratorio, comparativas de microcontroladores y tutoriales que me hubiera gustado
-            leer antes de quemar algo. Filtra por tema o busca lo que te interese.
+            Apuntes de laboratorio, reportes técnicos y avances de tesis. Filtra por área o busca lo que te interese.
           </p>
         </div>
 
         <div class="toolbar" data-reveal>
           <div class="filters" role="group" aria-label="Filtrar entradas por categoría">
             <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">Todos</button>
-            <button class="filter-btn" type="button" data-filter="mcu" aria-pressed="false">Microcontroladores</button>
-            <button class="filter-btn" type="button" data-filter="pcb" aria-pressed="false">PCB</button>
-            <button class="filter-btn" type="button" data-filter="analog" aria-pressed="false">Analógica</button>
-            <button class="filter-btn" type="button" data-filter="fpga" aria-pressed="false">FPGA</button>
-            <button class="filter-btn" type="button" data-filter="iot" aria-pressed="false">IoT</button>
-            <button class="filter-btn" type="button" data-filter="taller" aria-pressed="false">Taller</button>
+            <button class="filter-btn" type="button" data-filter="5g" aria-pressed="false">Telecomunicaciones & 5G</button>
+            <button class="filter-btn" type="button" data-filter="plc" aria-pressed="false">Automatización & PLC</button>
+            <button class="filter-btn" type="button" data-filter="embebidos" aria-pressed="false">Embebidos & DSP</button>
+            <button class="filter-btn" type="button" data-filter="homelab" aria-pressed="false">Homelab & Linux</button>
+            <button class="filter-btn" type="button" data-filter="iot" aria-pressed="false">Software & IoT</button>
           </div>
           <label class="search">
             <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Buscar entradas</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-            <input type="search" id="postSearch" placeholder="Buscar: ESP32, PCB, filtros…" autocomplete="off">
+            <input type="search" id="postSearch" placeholder="Buscar: 5G, PLC, ESP32, homelab…" autocomplete="off">
           </label>
         </div>
 
-        <p class="posts-count" id="postsCount" aria-live="polite">Mostrando las 10 entradas</p>
+        <p class="posts-count" id="postsCount" aria-live="polite">Mostrando las 3 entradas</p>
 
         <!-- Entrada destacada -->
-        <article class="featured" data-post data-category="mcu" data-reveal>
-          <a class="cover cover-mcu featured-cover" href="articulo.html" tabindex="-1" aria-hidden="true">
+        <article class="featured" data-post data-category="5g" data-reveal>
+          <a class="cover cover-5g featured-cover" href="articulo.html" tabindex="-1" aria-hidden="true">
             <span class="cover-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".6"/><path d="M9 3v4M12 3v4M15 3v4M9 17v4M12 17v4M15 17v4M3 9h4M3 12h4M3 15h4M17 9h4M17 12h4M17 15h4"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5a15 15 0 0 1 19 0M5.8 13a10 10 0 0 1 12.4 0M9 16.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19.8" r=".9" fill="currentColor" stroke="none"/></svg>
             </span>
           </a>
           <div class="featured-body">
             <div class="post-meta">
-              <span class="badge badge-mcu">Microcontroladores</span>
+              <span class="badge badge-5g">Telecomunicaciones</span>
               <span class="featured-star">★ Destacado</span>
-              <span>18 dic 2026</span>
+              <span><time datetime="2026-12-18">18 dic 2026</time></span>
               <span aria-hidden="true">·</span>
-              <span>8 min de lectura</span>
+              <span>10 min de lectura</span>
             </div>
-            <h3><a href="articulo.html">Cómo dejé de quemar microcontroladores: protección de entradas en la práctica</a></h3>
+            <h3><a href="articulo.html">Testbed 5G Standalone con Open5GS y UERANSIM en contenedores Docker</a></h3>
             <p>
-              Un ATmega328P muerto, un sensor de 24 V y muchas horas de laboratorio después: estas son las
-              reglas de protección que aplico antes de energizar cualquier placa.
+              Core 5G y RAN montadas en Ubuntu/Docker, análisis de tráfico de plano de control y usuario en Wireshark,
+              y reporte técnico redactado en LaTeX (formato IEEE).
             </p>
             <div class="featured-author">
-              <span class="avatar" aria-hidden="true">MR</span>
-              <span><strong>Mateo Rivas</strong> · Estudiante de Ing. Electrónica</span>
+              <span class="avatar" aria-hidden="true">JAC</span>
+              <span><strong>Jesus Abad Chipana Mamani</strong> · 10.º semestre Ing. Electrónica</span>
             </div>
             <a class="btn btn-primary" href="articulo.html">
               Leer artículo completo
@@ -325,189 +379,63 @@
 
         <!-- Rejilla de entradas -->
         <div class="post-grid">
-          <article class="post-card" data-post data-category="pcb" data-reveal>
-            <a class="cover cover-pcb post-cover" href="articulo.html" tabindex="-1" aria-hidden="true">
-              <span class="cover-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h6v6h8M5 19h4v-4h6M19 5v6h-2M9 19v-3"/><circle cx="5" cy="5" r="1.8"/><circle cx="19" cy="5" r="1.8"/><circle cx="19" cy="11" r="1.8"/><circle cx="5" cy="19" r="1.8"/><circle cx="9" cy="19" r="1.8"/><circle cx="15" cy="15" r="1.8"/></svg>
-              </span>
-            </a>
-            <div class="post-body">
-              <div class="post-meta">
-                <span class="badge badge-pcb">PCB</span>
-                <span>3 dic 2026</span>
-                <span aria-hidden="true">·</span>
-                <span>11 min</span>
-              </div>
-              <h3><a href="articulo.html">Diseñar una PCB en KiCad desde cero sin morir en el intento</a></h3>
-              <p>Del esquemático a los archivos Gerber: cómo organicé el ruteo, elegí los footprints y evité las tres erratas más comunes en mi primera placa de dos capas.</p>
-              <a class="read-more" href="articulo.html">Leer entrada
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="post-card" data-post data-category="analog" data-reveal style="--delay: 80ms">
-            <a class="cover cover-analog post-cover" href="articulo.html" tabindex="-1" aria-hidden="true">
-              <span class="cover-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 12c2.5-7 5-7 7.5 0s5 7 7.5 0 3.2-5 5-2.5"/></svg>
-              </span>
-            </a>
-            <div class="post-body">
-              <div class="post-meta">
-                <span class="badge badge-analog">Analógica</span>
-                <span>21 nov 2026</span>
-                <span aria-hidden="true">·</span>
-                <span>7 min</span>
-              </div>
-              <h3><a href="articulo.html">Filtros RC paso bajo: la base que todos damos por sentada</a></h3>
-              <p>Qué hace realmente un capacitor en paralelo con una resistencia, cómo elegir la frecuencia de corte y cuándo conviene pasar a un filtro activo.</p>
-              <a class="read-more" href="articulo.html">Leer entrada
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="post-card" data-post data-category="mcu" data-reveal style="--delay: 160ms">
-            <a class="cover cover-mcu post-cover" href="articulo.html" tabindex="-1" aria-hidden="true">
-              <span class="cover-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".6"/><path d="M9 3v4M12 3v4M15 3v4M9 17v4M12 17v4M15 17v4M3 9h4M3 12h4M3 15h4M17 9h4M17 12h4M17 15h4"/></svg>
-              </span>
-            </a>
-            <div class="post-body">
-              <div class="post-meta">
-                <span class="badge badge-mcu">Microcontroladores</span>
-                <span>9 nov 2026</span>
-                <span aria-hidden="true">·</span>
-                <span>9 min</span>
-              </div>
-              <h3><a href="articulo.html">ESP32 vs. STM32: cuál elegir para tu próximo proyecto</a></h3>
-              <p>Wi-Fi y Bluetooth contra determinismo y control fino de periféricos. Comparo consumo, herramientas y curva de aprendizaje según lo que vas a construir.</p>
-              <a class="read-more" href="articulo.html">Leer entrada
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="post-card" data-post data-category="fpga" data-reveal>
-            <a class="cover cover-fpga post-cover" href="articulo.html" tabindex="-1" aria-hidden="true">
-              <span class="cover-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M10.5 7h3M10.5 17h3M7 10.5v3M17 10.5v3"/></svg>
-              </span>
-            </a>
-            <div class="post-body">
-              <div class="post-meta">
-                <span class="badge badge-fpga">FPGA</span>
-                <span>27 oct 2026</span>
-                <span aria-hidden="true">·</span>
-                <span>10 min</span>
-              </div>
-              <h3><a href="articulo.html">Mi primer FPGA: parpadear un LED con Verilog sin volverme loco</a></h3>
-              <p>Lógica secuencial, relojes y un contador de 27 bits: el «hola mundo» del mundo programable explicado desde el banco de trabajo.</p>
-              <a class="read-more" href="articulo.html">Leer entrada
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="post-card" data-post data-category="iot" data-reveal style="--delay: 80ms">
-            <a class="cover cover-iot post-cover" href="articulo.html" tabindex="-1" aria-hidden="true">
-              <span class="cover-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5a15 15 0 0 1 19 0M5.8 13a10 10 0 0 1 12.4 0M9 16.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19.8" r=".9" fill="currentColor" stroke="none"/></svg>
-              </span>
-            </a>
-            <div class="post-body">
-              <div class="post-meta">
-                <span class="badge badge-iot">IoT</span>
-                <span>14 oct 2026</span>
-                <span aria-hidden="true">·</span>
-                <span>8 min</span>
-              </div>
-              <h3><a href="articulo.html">Telemetría con ESP-NOW: dos placas que se hablan sin Wi-Fi</a></h3>
-              <p>Cómo enviar lecturas de sensores entre ESP32 con bajo consumo y sin pasar por un router, con reintentos y una estructura de paquete propia.</p>
-              <a class="read-more" href="articulo.html">Leer entrada
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="post-card" data-post data-category="analog" data-reveal style="--delay: 160ms">
-            <a class="cover cover-analog post-cover" href="articulo.html" tabindex="-1" aria-hidden="true">
-              <span class="cover-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v16h18"/><path d="M4 16c2-6 4-8 6-6s2 5 4 2 3-6 6-5"/></svg>
-              </span>
-            </a>
-            <div class="post-body">
-              <div class="post-meta">
-                <span class="badge badge-analog">Analógica</span>
-                <span>1 oct 2026</span>
-                <span aria-hidden="true">·</span>
-                <span>6 min</span>
-              </div>
-              <h3><a href="articulo.html">LTspice en 20 minutos: simular antes de soldar (y ahorrar componentes)</a></h3>
-              <p>Armé el modelo de mi fuente regulable, medí el rizado y descubrí un problema de disipación antes de taladrar la placa.</p>
-              <a class="read-more" href="articulo.html">Leer entrada
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="post-card" data-post data-category="taller" data-reveal>
-            <a class="cover cover-taller post-cover" href="articulo.html" tabindex="-1" aria-hidden="true">
-              <span class="cover-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.7 2.7-2.3-2.3 2.7-2.7z"/></svg>
-              </span>
-            </a>
-            <div class="post-body">
-              <div class="post-meta">
-                <span class="badge badge-taller">Taller</span>
-                <span>19 sep 2026</span>
-                <span aria-hidden="true">·</span>
-                <span>7 min</span>
-              </div>
-              <h3><a href="articulo.html">Del protoboard a la industria: buenas prácticas de soldadura THT y SMD</a></h3>
-              <p>Temperatura del cautín, estaño, fundente y técnica: lo que cambié en mi forma de soldar después de pasar por el taller de la facultad.</p>
-              <a class="read-more" href="articulo.html">Leer entrada
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="post-card" data-post data-category="taller" data-reveal style="--delay: 80ms">
-            <a class="cover cover-taller post-cover" href="articulo.html" tabindex="-1" aria-hidden="true">
+          <article class="post-card" data-post data-category="plc" data-reveal>
+            <a class="cover cover-plc post-cover" href="articulo.html" tabindex="-1" aria-hidden="true">
               <span class="cover-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
               </span>
             </a>
             <div class="post-body">
               <div class="post-meta">
-                <span class="badge badge-taller">Taller</span>
-                <span>5 sep 2026</span>
+                <span class="badge badge-plc">Automatización</span>
+                <span>5 dic 2026</span>
                 <span aria-hidden="true">·</span>
-                <span>6 min</span>
+                <span>8 min</span>
               </div>
-              <h3><a href="articulo.html">Cómo leer un datasheet sin dormirte: las 7 tablas que sí importan</a></h3>
-              <p>Absolute maximum ratings, características eléctricas, tiempos y notas de aplicación: por dónde empezar y qué señales de alerta buscar antes de elegir un componente.</p>
+              <h3><a href="articulo.html">Línea de producción con Factory I/O, TIA Portal y Siemens S7-1200</a></h3>
+              <p>Simulación de clasificación por altura controlada con PLC Siemens S7-1200 (PLCSIM) y TIA Portal V17.</p>
               <a class="read-more" href="articulo.html">Leer entrada
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
             </div>
           </article>
 
-          <article class="post-card" data-post data-category="analog" data-reveal style="--delay: 160ms">
-            <a class="cover cover-analog post-cover" href="articulo.html" tabindex="-1" aria-hidden="true">
+          <article class="post-card" data-post data-category="embebidos" data-reveal style="--delay: 80ms">
+            <a class="cover cover-embebidos post-cover" href="articulo.html" tabindex="-1" aria-hidden="true">
               <span class="cover-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M13 8 9.5 12.5H13l-1 3.5 4-4.5h-3.5z"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".6"/><path d="M9 3v4M12 3v4M15 3v4M9 17v4M12 17v4M15 17v4M3 9h4M3 12h4M3 15h4M17 9h4M17 12h4M17 15h4"/></svg>
               </span>
             </a>
             <div class="post-body">
               <div class="post-meta">
-                <span class="badge badge-analog">Analógica</span>
-                <span>25 ago 2026</span>
+                <span class="badge badge-embebidos">Embebidos</span>
+                <span>21 nov 2026</span>
+                <span aria-hidden="true">·</span>
+                <span>7 min</span>
+              </div>
+              <h3><a href="articulo.html">Filtrado digital en tiempo real con ATmega328P y PlatformIO</a></h3>
+              <p>Adquisición de señales de 60 Hz con generador AFG1062, filtrado digital y validación en osciloscopio.</p>
+              <a class="read-more" href="articulo.html">Leer entrada
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="post-card" data-post data-category="homelab" data-reveal style="--delay: 160ms">
+            <a class="cover cover-homelab post-cover" href="articulo.html" tabindex="-1" aria-hidden="true">
+              <span class="cover-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7 14h10"/></svg>
+              </span>
+            </a>
+            <div class="post-body">
+              <div class="post-meta">
+                <span class="badge badge-homelab">Homelab</span>
+                <span>14 oct 2026</span>
                 <span aria-hidden="true">·</span>
                 <span>9 min</span>
               </div>
-              <h3><a href="articulo.html">Puente H con transistores: potencia desde cero sin quemar el Arduino</a></h3>
-              <p>Cómo invertir el giro de un motor de continua con cuatro transistores, diodos de protección y una lógica de control que evita el temido cortocircuito entre ramas.</p>
+              <h3><a href="articulo.html">Servidor autohospedado con Docker Compose, CasaOS y Tailscale</a></h3>
+              <p>Stack con Ubuntu, Nginx Proxy Manager, WireGuard Easy, Asterisk PBX y servicios multimedia bajo DNS dinámico.</p>
               <a class="read-more" href="articulo.html">Leer entrada
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
@@ -526,86 +454,201 @@
     <section class="section" id="proyectos">
       <div class="container">
         <div class="section-head" data-reveal>
-          <span class="eyebrow">03 · Banco de trabajo</span>
-          <h2>Proyectos que estoy armando</h2>
+          <span class="eyebrow">Banco de trabajo</span>
+          <h2>Proyectos y laboratorios</h2>
           <p>
-            Una mezcla de trabajos de la facultad, ideas propias y encargos del taller. Algunos funcionan,
-            otros están en protoboard y unos cuantos esperan su turno en la lista.
+            Trabajos de la facultad, proyectos independientes y avances de tesis. Agrupados por área técnica.
           </p>
         </div>
 
         <div class="projects-grid">
+          <!-- 1. Testbed 5G -->
           <article class="project" data-reveal style="--pc: #34e6c0">
-            <div class="project-top">
-              <span class="project-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="3"/><circle cx="12" cy="12" r="1.6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6.2 6.2l1.6 1.6M16.2 16.2l1.6 1.6M17.8 6.2l-1.6 1.6M7.8 16.2l-1.6 1.6"/></svg>
-              </span>
-              <span class="status status-done">Terminado</span>
-            </div>
-            <h3>Datalogger ambiental con ESP32</h3>
-            <p>Registra temperatura, humedad y presión en una microSD cada 30 segundos, con pantalla OLED y batería 18650 recargable por USB-C.</p>
-            <div class="project-tags"><span>ESP32</span><span>BME280</span><span>microSD</span></div>
-          </article>
-
-          <article class="project" data-reveal style="--pc: #ffb454; --delay: 80ms">
-            <div class="project-top">
-              <span class="project-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></svg>
-              </span>
-              <span class="status status-done">Terminado</span>
-            </div>
-            <h3>Fuente lineal regulable 0–30 V / 3 A</h3>
-            <p>LM317 con transistores de paso, disipador calculado, limitador de corriente y protección contra cortocircuito. PCB diseñada en KiCad.</p>
-            <div class="project-tags"><span>LM317</span><span>Analógica</span><span>PCB propia</span></div>
-          </article>
-
-          <article class="project" data-reveal style="--pc: #5cc8ff; --delay: 160ms">
             <div class="project-top">
               <span class="project-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5a15 15 0 0 1 19 0M5.8 13a10 10 0 0 1 12.4 0M9 16.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19.8" r=".9" fill="currentColor" stroke="none"/></svg>
               </span>
-              <span class="status status-wip">En curso</span>
+              <span class="status status-done">Terminado</span>
             </div>
-            <h3>Estación meteorológica con ESP-NOW</h3>
-            <p>Tres nodos con sensores que envían lecturas cada minuto a un receptor con pantalla y registro en la nube, sin depender del Wi-Fi del lugar.</p>
-            <div class="project-tags"><span>ESP-NOW</span><span>Sensores</span><span>IoT</span></div>
+            <h3>Testbed 5G Standalone (SA) en Contenedores</h3>
+            <p>Core 5G y RAN con Open5GS y UERANSIM en Ubuntu/Docker. Análisis de tráfico de plano de control y usuario en Wireshark (Arch Linux). Reporte técnico en LaTeX (IEEE).</p>
+            <div class="project-tags"><span>5G SA</span><span>Open5GS</span><span>UERANSIM</span><span>Docker</span><span>Wireshark</span><span>LaTeX</span></div>
           </article>
 
+          <!-- 2. Automatización PLC -->
+          <article class="project" data-reveal style="--pc: #ffb454; --delay: 80ms">
+            <div class="project-top">
+              <span class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+              </span>
+              <span class="status status-done">Terminado</span>
+            </div>
+            <h3>Automatización Industrial con PLC y HMI</h3>
+            <p>Línea de producción (clasificación por altura) en Factory I/O con TIA Portal V17 y Siemens S7-1200 (PLCSIM). Además, control de arranque y enclavamiento de motor trifásico con PLC Schneider Modicon M221 y HMI HMISTU855 (Vijeo Designer) en Ethernet.</p>
+            <div class="project-tags"><span>Siemens S7-1200</span><span>TIA Portal</span><span>Schneider M221</span><span>Vijeo Designer</span><span>Factory I/O</span></div>
+          </article>
+
+          <!-- 3. DSP -->
+          <article class="project" data-reveal style="--pc: #8b7cff; --delay: 160ms">
+            <div class="project-top">
+              <span class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".6"/><path d="M9 3v4M12 3v4M15 3v4M9 17v4M12 17v4M15 17v4M3 9h4M3 12h4M3 15h4M17 9h4M17 12h4M17 15h4"/></svg>
+              </span>
+              <span class="status status-done">Terminado</span>
+            </div>
+            <h3>Procesamiento Digital de Señales (DSP) en Tiempo Real</h3>
+            <p>Filtrado digital en ATmega328P (Arduino Uno) con VS Code + PlatformIO. Adquisición de señales de 60 Hz con generador AFG1062 y validación en osciloscopio.</p>
+            <div class="project-tags"><span>ATmega328P</span><span>PlatformIO</span><span>DSP</span><span>Arduino Uno</span><span>Osciloscopio</span></div>
+          </article>
+
+          <!-- 4. Hidroala -->
           <article class="project" data-reveal style="--pc: #fb7185">
             <div class="project-top">
               <span class="project-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.5 3.5 5 5.2 5 9.5A5 5 0 0 1 7 12.5c0-2 .8-3.3 2-4.5.3 1.6 1 2.3 2 2.8C10.5 8 11 5.5 12 3z"/></svg>
               </span>
-              <span class="status status-proto">En protoboard</span>
+              <span class="status status-wip">En curso</span>
             </div>
-            <h3>Horno de reflow con control PID</h3>
-            <p>Control de temperatura con termopar MAX6675 y relé de estado sólido para soldar SMD siguiendo un perfil de temperatura configurable.</p>
-            <div class="project-tags"><span>PID</span><span>MAX6675</span><span>SSR</span></div>
+            <h3>Control Multivariable de Hidroala (Hydrofoil Yacht)</h3>
+            <p>Simulación integrando Unity y Python mediante comunicación UDP asíncrona para control multivariable de embarcación tipo hidroala.</p>
+            <div class="project-tags"><span>Unity</span><span>Python</span><span>UDP</span><span>Control multivariable</span></div>
           </article>
 
+          <!-- 5. Homelab -->
           <article class="project" data-reveal style="--pc: #a99bff; --delay: 80ms">
-            <div class="project-top">
-              <span class="project-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5M9 13h.01M15 13h.01M9 16h6"/><circle cx="12" cy="3.5" r="1.2"/></svg>
-              </span>
-              <span class="status status-done">Terminado</span>
-            </div>
-            <h3>Robot seguidor de línea analógico</h3>
-            <p>Sin microcontrolador: comparadores LM358, sensores CNY70 y un puente H con transistores. Un buen ejercicio para entender la electrónica de verdad.</p>
-            <div class="project-tags"><span>LM358</span><span>CNY70</span><span>Analógica</span></div>
-          </article>
-
-          <article class="project" data-reveal style="--pc: #6ee7a8; --delay: 160ms">
             <div class="project-top">
               <span class="project-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7 14h10"/></svg>
               </span>
               <span class="status status-wip">En curso</span>
             </div>
-            <h3>Teclado mecánico 40 % con QMK</h3>
-            <p>PCB propia con matriz de diodos, encoder rotativo y firmware QMK con capas personalizadas. Mi primer diseño con componentes SMD.</p>
-            <div class="project-tags"><span>QMK</span><span>KiCad</span><span>SMD</span></div>
+            <h3>Homelab Autohospedado y Redes</h3>
+            <p>Servidor Ubuntu con Docker Compose, CasaOS, Tailscale, WireGuard Easy, Nginx Proxy Manager, Asterisk PBX y stack multimedia bajo DNS dinámico.</p>
+            <div class="project-tags"><span>Ubuntu</span><span>Docker</span><span>CasaOS</span><span>Tailscale</span><span>WireGuard</span><span>Nginx Proxy Manager</span><span>Asterisk</span></div>
           </article>
+
+          <!-- 6. VoIP -->
+          <article class="project" data-reveal style="--pc: #6ee7a8; --delay: 160ms">
+            <div class="project-top">
+              <span class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h6v6h8M5 19h4v-4h6M19 5v6h-2M9 19v-3"/><circle cx="5" cy="5" r="1.8"/><circle cx="19" cy="5" r="1.8"/><circle cx="19" cy="11" r="1.8"/><circle cx="5" cy="19" r="1.8"/><circle cx="9" cy="19" r="1.8"/><circle cx="15" cy="15" r="1.8"/></svg>
+              </span>
+              <span class="status status-done">Terminado</span>
+            </div>
+            <h3>Laboratorios de Telefonía VoIP</h3>
+            <p>Interconexión en Cisco Packet Tracer con teléfonos IP, adaptadores ATA analógicos y servidor Issabel PBX virtualizado.</p>
+            <div class="project-tags"><span>Cisco</span><span>VoIP</span><span>Issabel</span><span>Packet Tracer</span><span>ATA</span></div>
+          </article>
+
+          <!-- 7. Estación Meteorológica IoT -->
+          <article class="project" data-reveal style="--pc: #06b6d4">
+            <div class="project-top">
+              <span class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 12c2.5-7 5-7 7.5 0s5 7 7.5 0 3.2-5 5-2.5"/></svg>
+              </span>
+              <span class="status status-done">Terminado</span>
+            </div>
+            <h3>Estación Meteorológica IoT y Control Discreto</h3>
+            <p>Monitoreo con ESP32, Arduino Pro Mini, sensores BMP280/BME280, DHT11 y FC-37 hacia ThingSpeak y Telegram. Controlador proporcional de temperatura con Arduino Uno, LM35 y TIP122.</p>
+            <div class="project-tags"><span>ESP32</span><span>Arduino</span><span>ThingSpeak</span><span>Telegram</span><span>LM35</span><span>TIP122</span></div>
+          </article>
+
+          <!-- 8. LED DMX -->
+          <article class="project" data-reveal style="--pc: #fb7185; --delay: 80ms">
+            <div class="project-top">
+              <span class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M13 8 9.5 12.5H13l-1 3.5 4-4.5h-3.5z"/></svg>
+              </span>
+              <span class="status status-done">Terminado</span>
+            </div>
+            <h3>Iluminación LED Direccionable y DMX</h3>
+            <p>Instalaciones programadas con píxeles WS2811, tiras COB 25V, controladores K-1000C/SP107E y cabezas móviles DMX.</p>
+            <div class="project-tags"><span>WS2811</span><span>COB 25V</span><span>K-1000C</span><span>SP107E</span><span>DMX</span></div>
+          </article>
+
+          <!-- 9. App Android -->
+          <article class="project" data-reveal style="--pc: #34e6c0; --delay: 160ms">
+            <div class="project-top">
+              <span class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><rect x="8" y="21" width="8" height="1" rx="1"/></svg>
+              </span>
+              <span class="status status-done">Terminado</span>
+            </div>
+            <h3>App Android: Calculadora de Consumo Eléctrico</h3>
+            <p>Desarrollada en Python + Flet con compilación automatizada en GitHub Actions (APK).</p>
+            <div class="project-tags"><span>Python</span><span>Flet</span><span>GitHub Actions</span><span>Android APK</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CURSOS Y CERTIFICACIONES ===================== -->
+    <section class="section band" id="cursos">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <span class="eyebrow">Formación</span>
+          <h2>Cursos, certificaciones y talleres</h2>
+          <p>Certificaciones y formación complementaria en redes, ciberseguridad, metrología e inglés.</p>
+        </div>
+
+        <div class="cursos-grid" data-reveal style="--delay: 100ms">
+          <article class="curso-card">
+            <div class="curso-icon">H</div>
+            <h3>Hacker Ético</h3>
+            <p>Cisco Networking Academy · Diciembre 2026 · Insignia digital Credly</p>
+          </article>
+          <article class="curso-card">
+            <div class="curso-icon">M</div>
+            <h3>Taller de Metrología Biomédica</h3>
+            <p>Calibración de equipos médicos · Colegio de Ingenieros del Perú (CIP Puno) · Agosto 2026</p>
+          </article>
+          <article class="curso-card">
+            <div class="curso-icon">I</div>
+            <h3>Inglés</h3>
+            <p>BRITÁNICO Cultural · Beca PMESUT</p>
+          </article>
+          <article class="curso-card">
+            <div class="curso-icon">R</div>
+            <h3>Redes Cisco / Huawei</h3>
+            <p>OSPF, VLANs, STP, ACLs, Firewalls · Fusión y certificación de fibra óptica</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== STACK TÉCNICO ===================== -->
+    <section class="section" id="stack">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <span class="eyebrow">Stack técnico</span>
+          <h2>Herramientas y tecnologías que utilizo</h2>
+        </div>
+
+        <div class="stack-grid" data-reveal style="--delay: 100ms">
+          <div class="stack-area">
+            <h4>Embebidos & Electrónica</h4>
+            <div class="chips">
+              <span>C/C++</span><span>ESP32</span><span>ATmega328P</span><span>Arduino</span><span>PlatformIO</span><span>Ensamblador 8086</span><span>DSP</span><span>Instrumentación de laboratorio</span>
+            </div>
+          </div>
+          <div class="stack-area">
+            <h4>Automatización</h4>
+            <div class="chips">
+              <span>TIA Portal</span><span>Siemens S7-1200</span><span>EcoStruxure</span><span>Schneider M221</span><span>Vijeo Designer</span><span>Factory I/O</span>
+            </div>
+          </div>
+          <div class="stack-area">
+            <h4>Redes & Telecom</h4>
+            <div class="chips">
+              <span>5G Open5GS</span><span>UERANSIM</span><span>Wireshark</span><span>Cisco</span><span>Huawei</span><span>VoIP Asterisk</span><span>Issabel</span><span>Fibra Óptica</span>
+            </div>
+          </div>
+          <div class="stack-area">
+            <h4>Software, Linux & Docs</h4>
+            <div class="chips">
+              <span>Python</span><span>MATLAB</span><span>Simulink</span><span>Linux Ubuntu</span><span>Linux Arch</span><span>Linux Kali</span><span>Docker</span><span>Tailscale</span><span>Git / GitHub</span><span>LaTeX IEEE</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -615,40 +658,40 @@
       <div class="container">
         <div class="contact-grid">
           <div class="contact-info" data-reveal>
-            <span class="eyebrow">04 · Contacto</span>
-            <h2 style="margin-top: .7rem; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -.03em;">¿Charlamos de electrónica?</h2>
+            <span class="eyebrow">Contacto</span>
+            <h2 style="margin-top: .7rem; font-size: clamp(1.9rem, 3.6vw, 2.6rem); letter-spacing: -.03em;">¿Hablamos de electrónica y telecomunicaciones?</h2>
             <p>
-              ¿Tienes una duda con un proyecto, una idea para una colaboración o quieres que escriba sobre
-              algún tema? Escríbeme y te respondo en un par de días.
+              ¿Tienes una duda con un proyecto, una idea para una colaboración o quieres saber sobre mi tesis de propagación
+              electromagnética? Escríbeme y te respondo en un par de días.
             </p>
             <p>
-              También estoy disponible para <strong>prácticas preprofesionales</strong> y proyectos en equipo
-              donde pueda aportar en firmware, diseño de PCB o instrumentación.
+              También estoy disponible para <strong>prácticas preprofesionales</strong> y proyectos en equipo donde pueda aportar
+              en firmware, diseño de PCB, automatización PLC o infraestructura de red.
             </p>
 
             <div class="contact-links">
-              <a class="contact-link" href="mailto:mateo@senalruido.dev">
+              <a class="contact-link" href="mailto:jesusabadcm@unaltoplano.edu.pe">
                 <span class="ci" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg>
                 </span>
-                <span><small>Correo</small><strong>mateo@senalruido.dev</strong></span>
+                <span><small>Correo</small><strong>jesusabadcm@unaltoplano.edu.pe</strong></span>
               </a>
               <a class="contact-link" href="#" aria-label="GitHub de ejemplo">
                 <span class="ci" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
                 </span>
-                <span><small>GitHub</small><strong>github.com/mateorivas</strong></span>
+                <span><small>GitHub</small><strong>github.com/jesusabadcm</strong></span>
               </a>
               <a class="contact-link" href="#" aria-label="LinkedIn de ejemplo">
                 <span class="ci" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg>
                 </span>
-                <span><small>LinkedIn</small><strong>linkedin.com/in/mateorivas</strong></span>
+                <span><small>LinkedIn</small><strong>linkedin.com/in/jesusabadcm</strong></span>
               </a>
             </div>
           </div>
 
-          <form class="form-card" id="contactForm" novalidate data-reveal="right" style="--delay: 100ms">
+          <form class="form-card" id="contactForm" action="https://formspree.io/f/mkjbqzjr" method="POST" data-reveal="right" style="--delay: 100ms">
             <h3>Envíame un mensaje</h3>
             <div class="form-row">
               <div class="field">
@@ -668,7 +711,7 @@
               Enviar mensaje
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.8 13.2M21.5 2.5l-6.8 19-3.9-8.3-8.3-3.9z"/></svg>
             </button>
-            <p class="form-note">Formulario de demostración: los datos no se envían ni se guardan en ningún servidor.</p>
+            <p class="form-note">Los mensajes se envían a tu correo a través de Formspree.</p>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -681,19 +724,20 @@
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <a href="#inicio" class="brand" aria-label="Señal Ruido, volver al inicio">
+          <a href="#inicio" class="brand" aria-label="Jesus Abad Chipana Mamani, volver al inicio">
             <span class="brand-logo" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l2.5-7 5 13 3-9 1.8 3H22"/></svg>
             </span>
-            <span class="brand-text">señal<b>/</b>ruido</span>
+            <span class="brand-text">jesus<b>/</b>abad</span>
           </a>
-          <p>Bitácora de laboratorio de un estudiante de Ingeniería Electrónica. Señal útil, algo de ruido y mucho café.</p>
+          <p>Bitácora de laboratorio de Jesus Abad Chipana Mamani, estudiante de Ingeniería Electrónica en la UNA Puno.</p>
         </div>
 
         <nav class="footer-links" aria-label="Enlaces del pie de página">
           <a href="#sobre-mi">Sobre mí</a>
           <a href="#blog">Blog</a>
           <a href="#proyectos">Proyectos</a>
+          <a href="#cursos">Cursos</a>
           <a href="#contacto">Contacto</a>
         </nav>
 
@@ -704,15 +748,12 @@
           <a href="#" aria-label="LinkedIn (enlace de ejemplo)">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg>
           </a>
-          <a href="#" aria-label="YouTube (enlace de ejemplo)">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.49-5.62a2.94 2.94 0 0 0-2.07-2.08C18.62 3.8 12 3.8 12 3.8s-6.62 0-8.44.5A2.94 2.94 0 0 0 1.49 6.38C1 8.2 1 12 1 12s0 3.8.49 5.62a2.94 2.94 0 0 0 2.07 2.08c1.82.5 8.44.5 8.44.5s6.62 0 8.44-.5a2.94 2.94 0 0 0 2.07-2.08C23 15.8 23 12 23 12zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
-          </a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Señal/Ruido · Blog de laboratorio de Mateo Rivas.</span>
-        <code>hecho con HTML, CSS y JS puro · sin frameworks</code>
+        <span>© <span data-year>2026</span> Jesus Abad Chipana Mamani · Ingeniería Electrónica, UNA Puno.</span>
+        <code>HTML, CSS y JS puro · Despliegue en Cloudflare Pages vía GitHub</code>
       </div>
     </div>
   </footer>

@@ -1563,7 +1563,187 @@ a.contact-link:hover { border-color: var(--accent); transform: translateX(4px); 
 }
 .share-btn svg { width: 20px; height: 20px; }
 
-/* ---------- 16. Accesibilidad: movimiento reducido ---------- */
+/* ---------- 16. Nuevas categorías de proyectos (5G, PLC, Embebidos, Homelab, IoT, RF) ---------- */
+.cover-5g    { --c1: #38bdf8; background: linear-gradient(135deg, #0b2c49, #0d233a 45%, #0f1d30); }
+.cover-plc   { --c1: #ffb454; background: linear-gradient(135deg, #3c2409, #271b18 55%, #16223e); }
+.cover-embebidos { --c1: #8b7cff; background: linear-gradient(135deg, #221b50, #1b1c40 55%, #112542); }
+.cover-homelab { --c1: #a99bff; background: linear-gradient(135deg, #1b1c40, #111230 55%, #0d0e25); }
+.cover-iot   { --c1: #06b6d4; background: linear-gradient(135deg, #0b2c49, #0d233a 45%, #0f1d30); }
+
+.badge-5g    { color: #38bdf8; background: rgba(56, 189, 248, 0.1);  border-color: rgba(56, 189, 248, 0.26); }
+.badge-plc   { color: #ffb454; background: rgba(255, 180, 84, 0.1); border-color: rgba(255, 180, 84, 0.26); }
+.badge-embebidos { color: #a99bff; background: rgba(169, 155, 255, 0.1); border-color: rgba(169, 155, 255, 0.26); }
+.badge-homelab { color: #a99bff; background: rgba(169, 155, 255, 0.1); border-color: rgba(169, 155, 255, 0.26); }
+.badge-iot   { color: #06b6d4; background: rgba(6, 182, 212, 0.1);  border-color: rgba(6, 182, 212, 0.26); }
+.badge-rf    { color: #fb7185; background: rgba(251, 113, 133, 0.1); border-color: rgba(251, 113, 133, 0.26); }
+
+[data-theme="light"] .badge-5g    { color: #0369a1; background: rgba(2, 132, 199, 0.1); border-color: rgba(2, 132, 199, 0.26); }
+[data-theme="light"] .badge-plc   { color: #96570a; background: rgba(194, 112, 10, 0.1);  border-color: rgba(194, 112, 10, 0.26); }
+[data-theme="light"] .badge-embebidos { color: #4b3fc4; background: rgba(91, 75, 224, 0.1); border-color: rgba(91, 75, 224, 0.26); }
+[data-theme="light"] .badge-homelab { color: #4b3fc4; background: rgba(91, 75, 224, 0.1); border-color: rgba(91, 75, 224, 0.26); }
+[data-theme="light"] .badge-iot   { color: #0369a1; background: rgba(2, 132, 199, 0.1);  border-color: rgba(2, 132, 199, 0.26); }
+[data-theme="light"] .badge-rf    { color: #be123c; background: rgba(225, 29, 72, 0.1);  border-color: rgba(225, 29, 72, 0.26); }
+
+/* ---------- 17. Tesis destacada ---------- */
+.thesis-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+.thesis-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.thesis-card h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.02em;
+}
+.thesis-card p {
+  color: var(--text-soft);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+.thesis-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.thesis-tags .tag {
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* ---------- 18. Cursos y certificaciones ---------- */
+.cursos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.4rem;
+}
+.curso-card {
+  padding: 1.6rem;
+  border-radius: var(--radius);
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  transition: border-color 0.3s ease, transform 0.35s var(--ease);
+}
+.curso-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-4px);
+}
+.curso-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+.curso-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+.curso-card p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ---------- 19. Stack técnico ---------- */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.6rem;
+}
+.stack-area {
+  padding: 1.6rem;
+  border-radius: var(--radius);
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+}
+.stack-area h4 {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+/* ---------- 20. Figuras y tablas en artículos ---------- */
+.article-body figure {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+.article-body figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+.article-body figure pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  font-size: 0.85rem;
+  overflow-x: auto;
+}
+
+/* ---------- 21. KaTeX fórmulas ---------- */
+.katex {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+.katex .katex-html {
+  text-align: left;
+}
+
+/* ---------- 22. Tabla de métricas ---------- */
+.article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  margin: 1.5rem 0;
+}
+.article-body th,
+.article-body td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.article-body th {
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.article-body td {
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+/* ---------- 23. Accesibilidad: movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *,
